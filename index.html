@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demand Exercises – Class 11</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e; --paper: #fdfaf4; --gold: #c9993a;
+    --red: #c0392b; --green: #1e7a4e; --blue: #1a5276;
+    --purple: #6a0dad; --accent: #e8d5a3; --light: #f5f0e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Source Sans 3', sans-serif; line-height: 1.7; }
+
+  header { background: var(--ink); color: var(--paper); padding: 40px 40px 30px; }
+  header .tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px,4vw,44px); font-weight: 900; }
+  header h1 span { color: var(--gold); }
+  header p { margin-top: 8px; font-size: 14px; opacity: 0.7; }
+
+  .progress-bar-wrap { background: var(--ink); padding: 12px 40px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 16px; }
+  .prog-track { flex: 1; max-width: 300px; height: 6px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--gold); border-radius: 99px; transition: width 0.4s; }
+  .prog-text { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  main { max-width: 860px; margin: 0 auto; padding: 36px 20px 80px; }
+
+  .section-label { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 2rem 0 0.75rem; padding-bottom: 6px; border-bottom: 1px solid var(--accent); }
+
+  .q-card { background: white; border: 1px solid var(--accent); border-radius: 12px; padding: 22px 24px 18px; margin-bottom: 16px; transition: border-color 0.3s; }
+  .q-card.answered-correct { border-color: #a8d5b5; background: #eaf4ec; }
+  .q-card.answered-wrong   { border-color: #f0aaaa; background: #fdf0f0; }
+
+  .q-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .badge { font-size: 10px; padding: 3px 10px; border-radius: 99px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .badge-mcq    { background: #eaf0fb; color: #1a5276; }
+  .badge-hots   { background: #f5f0fb; color: #6a0dad; }
+  .badge-apply  { background: #eaf4ec; color: #1e7a4e; }
+  .badge-fill   { background: #fef9f0; color: #7d5a0a; }
+  .badge-match  { background: var(--light); color: #555; }
+  .badge-table  { background: #fdf0f0; color: #922b21; }
+  .q-num { font-size: 12px; color: #888; font-weight: 600; }
+
+  .scenario-box { background: var(--light); border-left: 3px solid var(--gold); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13.5px; color: #555; margin-bottom: 12px; font-style: italic; line-height: 1.6; }
+  .q-text { font-size: 15px; font-weight: 600; margin-bottom: 14px; line-height: 1.6; color: var(--ink); }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn { text-align: left; background: var(--light); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 14px; cursor: pointer; color: var(--ink); font-family: 'Source Sans 3', sans-serif; transition: background 0.15s, border-color 0.15s; }
+  .opt-btn:hover:not(:disabled) { background: #ede8dc; border-color: #d4c08a; }
+  .opt-btn.correct  { background: #eaf4ec; border-color: #1e7a4e; color: #1e7a4e; font-weight: 600; }
+  .opt-btn.wrong    { background: #fdf0f0; border-color: #c0392b; color: #c0392b; }
+  .opt-btn:disabled { cursor: default; }
+
+  .fill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  .fill-input { flex: 1; min-width: 200px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--accent); font-size: 14px; background: var(--light); color: var(--ink); font-family: 'Source Sans 3', sans-serif; }
+  .fill-input:focus { outline: none; border-color: var(--gold); }
+
+  .submit-btn { padding: 9px 20px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; font-size: 13px; cursor: pointer; color: var(--gold); font-family: 'Source Sans 3', sans-serif; font-weight: 600; transition: background 0.15s; }
+  .submit-btn:hover { background: var(--gold); color: white; }
+
+  .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .match-col-title { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #888; font-weight: 600; margin-bottom: 6px; }
+  .match-item { background: var(--light); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 13px; font-size: 13px; cursor: pointer; transition: border-color 0.15s, background 0.15s; line-height: 1.4; }
+  .match-item.selected        { border-color: #1a5276; background: #eaf0fb; color: #1a5276; }
+  .match-item.matched-correct { border-color: #1e7a4e; background: #eaf4ec; color: #1e7a4e; cursor: default; font-weight: 600; }
+  .match-item.matched-wrong   { border-color: #c0392b; background: #fdf0f0; color: #c0392b; cursor: default; }
+  .match-item.disabled        { cursor: default; opacity: 0.5; }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 12px; }
+  .tbl th { background: var(--ink); color: var(--paper); padding: 9px 14px; text-align: left; font-weight: 600; }
+  .tbl td { padding: 9px 14px; border-bottom: 1px solid var(--accent); vertical-align: middle; }
+  .tbl tr:nth-child(even) td { background: var(--light); }
+  .tbl select { font-size: 13px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--accent); background: white; color: var(--ink); }
+  .tbl td.cor { color: var(--green); font-weight: 700; }
+  .tbl td.wrg { color: var(--red); }
+
+  .feedback { margin-top: 12px; padding: 11px 15px; border-radius: 0 8px 8px 0; font-size: 13.5px; line-height: 1.65; border-left: 3px solid; }
+  .feedback.correct { background: #eaf4ec; border-color: #1e7a4e; color: #1a4a30; }
+  .feedback.wrong   { background: #fdf0f0; border-color: #c0392b; color: #6a1010; }
+  .feedback strong  { font-weight: 700; }
+
+  .reset-btn { display: block; margin: 2rem auto 0; padding: 10px 28px; border-radius: 8px; border: 1px solid var(--ink); background: transparent; font-size: 13px; cursor: pointer; color: var(--ink); font-family: 'Source Sans 3', sans-serif; font-weight: 600; transition: background 0.15s; }
+  .reset-btn:hover { background: var(--ink); color: var(--paper); }
+
+  @media(max-width:540px) {
+    header { padding: 28px 20px; }
+    .progress-bar-wrap { padding: 10px 20px; }
+    .match-wrap { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Class 11 · Economics · Exercise Set</div>
+  <h1>Law of Demand &amp; <span>Determinants</span></h1>
+  <p>10 challenging questions — MCQ, fill in the blank, matching, and table analysis.</p>
+</header>
+
+<div class="progress-bar-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="prog-text" id="prog-text">0 correct &nbsp;·&nbsp; 0 / 10 answered</div>
+</div>
+
+<main id="main-container"></main>
+
+<script>
+const questions = [
+  {
+    id:1, section:"Law of Demand — MCQ", type:"mcq", badge:"badge-mcq", badgeLabel:"MCQ",
+    text:"A consumer's demand for petrol does not fall significantly even when its price doubles. Which concept best explains this?",
+    options:[
+      "Law of Diminishing Marginal Utility applies strongly here",
+      "Petrol has price inelastic demand — it is a necessity with very few substitutes",
+      "Petrol is a Giffen good — demand rises with price",
+      "The substitution effect completely offsets the income effect"
+    ],
+    correct:1,
+    explanation:"<strong>Price inelastic demand.</strong> The Law of Demand still holds — quantity demanded does fall — but only by a small amount. Petrol is a near-necessity with few short-run substitutes, so demand is highly unresponsive to price. PED &lt; 1. This is not a violation of the law; it is a question of degree."
+  },
+  {
+    id:2, section:"Law of Demand — MCQ", type:"mcq", badge:"badge-hots", badgeLabel:"HOTS",
+    text:"During Diwali, demand for gold rises even as its price rises. A student says this violates the Law of Demand. Is she correct?",
+    options:[
+      "Yes — rising price with rising demand always violates the law",
+      "No — ceteris paribus is violated; tastes and expectations have shifted the curve rightward",
+      "No — gold is a Giffen good so the law never applies to it",
+      "Yes — the demand curve for gold always slopes upward"
+    ],
+    correct:1,
+    explanation:"<strong>The student is wrong.</strong> The Law of Demand works under ceteris paribus. During Diwali, tastes, social expectations, and speculative demand all change simultaneously — these are non-price determinants. The entire demand curve has shifted rightward (increase in demand). Quantity demanded at each given price is higher. This is a <em>change in demand</em>, not a violation of the law."
+  },
+  {
+    id:3, section:"Law of Demand — MCQ", type:"mcq", badge:"badge-mcq", badgeLabel:"MCQ",
+    text:"Which of the following is NOT a reason why the demand curve slopes downward?",
+    options:[
+      "Law of Diminishing Marginal Utility — satisfaction from each extra unit falls",
+      "Income effect — a price fall raises real purchasing power",
+      "Rise in consumer's income due to a salary hike",
+      "New buyers enter the market when price falls"
+    ],
+    correct:2,
+    explanation:"<strong>Rise in income due to a salary hike</strong> is a non-price determinant — it shifts the demand curve but does not explain the curve's downward slope. The slope is explained by DMU, income effect (from price change), substitution effect, new buyers entering, and multiple uses of a good."
+  },
+  {
+    id:4, section:"Law of Demand — MCQ", type:"mcq", badge:"badge-hots", badgeLabel:"HOTS",
+    text:"For which type of good do the income effect and substitution effect work in opposite directions — potentially causing the Law of Demand to break down?",
+    options:[
+      "Normal goods — both effects reinforce each other",
+      "Luxury goods — income effect dominates",
+      "Giffen goods — income effect is so strong it overpowers the substitution effect",
+      "Complementary goods — joint demand distorts the relationship"
+    ],
+    correct:2,
+    explanation:"<strong>Giffen goods.</strong> When price rises: the substitution effect says buy less (good is pricier). But the severe loss of real income forces the poor consumer to buy <em>more</em> of the cheap inferior good because they can no longer afford the superior substitute. If the income effect dominates the substitution effect, quantity demanded rises as price rises — the Law of Demand breaks down."
+  },
+  {
+    id:5, section:"Determinants — Application", type:"mcq", badge:"badge-apply", badgeLabel:"Application",
+    scenario:"The price of smartphones stays constant at ₹15,000. However, a leading company launches an aggressive ad campaign. Simultaneously, the price of mobile data plans (complementary to smartphones) drops by 40%.",
+    text:"Which determinants have changed and what is the combined expected effect on demand for smartphones?",
+    options:[
+      "Only tastes changed — demand increases slightly",
+      "Only complement price changed — demand increases",
+      "Both tastes (advertising) and complement price fell — both cause demand to increase; strong rightward shift",
+      "Income and tastes changed — net effect is uncertain"
+    ],
+    correct:2,
+    explanation:"<strong>Two determinants changed simultaneously, both pushing in the same direction.</strong> (1) Advertising shifts tastes/preferences in favour of smartphones — rightward shift. (2) Data plans are complements — their price fell, so demand for smartphones rises — another rightward shift. Both effects reinforce each other, causing a strong increase in demand for smartphones even though their price didn't change."
+  },
+  {
+    id:6, section:"Determinants — HOTS Scenario", type:"mcq", badge:"badge-hots", badgeLabel:"HOTS",
+    scenario:"India's government raises Minimum Support Price (MSP) for wheat farmers, increasing their incomes. These same farmers also consume wheat as a staple food.",
+    text:"What will happen to (a) demand for wheat as food and (b) demand for motorcycles among these farmers?",
+    options:[
+      "Wheat demand rises strongly; motorcycle demand falls",
+      "Wheat demand is uncertain (depends on whether wheat is normal or inferior for them); motorcycle demand rises",
+      "Both demands fall — higher income means less need to spend",
+      "Wheat demand rises strongly; motorcycle demand is completely unaffected"
+    ],
+    correct:1,
+    explanation:"<strong>Motorcycles</strong> are a normal good for farmers — income rise → demand rises (rightward shift). <strong>Wheat</strong> is more nuanced: if these farmers were consuming coarse wheat as an inferior substitute, higher income may lead them to switch to better food items — wheat demand could fall (leftward). If wheat is a normal good for them, demand rises. The wheat answer is genuinely uncertain without more data — this is the kind of analysis that earns top marks in board exams."
+  },
+  {
+    id:7, section:"Determinants — Fill in the Blank", type:"fill", badge:"badge-fill", badgeLabel:"Fill blank",
+    text:"When the price of a complementary good rises, demand for the related good ________ and the demand curve shifts ________.",
+    placeholder:"e.g.  falls, leftward",
+    accepted:["falls, leftward","decreases, leftward","falls leftward","decreases leftward","falls, to the left","decreases, to the left"],
+    explanation:"<strong>Falls; shifts leftward.</strong> Complements are used together (car &amp; petrol, pen &amp; ink). When petrol price rises, people buy fewer cars even if car prices are unchanged — demand for cars falls and its curve shifts leftward. The cross-price elasticity between complements is always <em>negative</em>."
+  },
+  {
+    id:8, section:"Determinants — Matching", type:"match", badge:"badge-match", badgeLabel:"Matching",
+    text:"Match each real-world scenario with the determinant of demand it represents. Click a scenario on the left, then click the matching determinant on the right.",
+    pairs:[
+      { left:"RBI cuts interest rates; home loan EMIs fall sharply", right:"Credit availability" },
+      { left:"A study links soft drinks to high diabetes risk", right:"Tastes & preferences" },
+      { left:"PM-KISAN scheme gives ₹6,000/year to farmers", right:"Income of consumer" },
+      { left:"People buy umbrellas weeks before monsoon arrives", right:"Consumer expectations" }
+    ]
+  },
+  {
+    id:9, section:"Determinants — Table Analysis", type:"table", badge:"badge-table", badgeLabel:"Table",
+    text:"For each change, choose whether demand increases, decreases, or is uncertain — and whether the curve shifts right, left, or is uncertain.",
+    rows:[
+      { situation:"Income rises — good is an inferior good", d:"decreases", s:"left" },
+      { situation:"Price of a substitute falls", d:"decreases", s:"left" },
+      { situation:"Price of a complement falls", d:"increases", s:"right" },
+      { situation:"Consumer expects the price to fall next month", d:"decreases", s:"left" },
+      { situation:"Population of consumers increases", d:"increases", s:"right" }
+    ],
+    explanation:"Key rules: Inferior good + income rise → demand falls (left). Substitute price falls → consumers switch to substitute → demand falls (left). Complement price falls → joint demand rises (right). Expected future price fall → postpone purchases → current demand falls (left). More buyers → market demand rises (right)."
+  },
+  {
+    id:10, section:"Challenge — Multi-Factor", type:"mcq", badge:"badge-hots", badgeLabel:"Hard",
+    scenario:"Three things happen simultaneously for a normal good: (a) consumer incomes rise, (b) price of a close substitute falls, (c) advertising for this good intensifies.",
+    text:"What is the net effect on demand?",
+    options:[
+      "Demand definitely increases — all three push demand up",
+      "Effect is uncertain — income and advertising increase demand, but the substitute becoming cheaper decreases it",
+      "Demand definitely decreases — the cheaper substitute dominates",
+      "No change — three factors cancel out perfectly"
+    ],
+    correct:1,
+    explanation:"<strong>The net effect is uncertain.</strong> Income rise → demand increases (normal good ✓). Advertising → demand increases ✓. But substitute price falling → consumers switch away from this good → demand decreases ✗. Two factors push the curve rightward; one pushes it leftward. Without knowing the relative magnitudes of each effect, we cannot determine the net direction. This is a critical insight for board exams — when determinants conflict, always say 'net effect is uncertain.'"
+  }
+];
+
+const state = {};
+const matchState = {};
+
+function init() {
+  questions.forEach(q => {
+    state[q.id] = { answered: false, correct: false };
+    if (q.type === 'match') {
+      const order = [...Array(q.pairs.length).keys()].sort(() => Math.random() - 0.5);
+      matchState[q.id] = { selLeft: null, matched: {}, order };
+    }
+  });
+  renderAll();
+}
+
+function updateProgress() {
+  const answered = Object.values(state).filter(s => s.answered).length;
+  const correct  = Object.values(state).filter(s => s.correct).length;
+  document.getElementById('prog-fill').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('prog-text').textContent = correct + ' correct · ' + answered + ' / ' + questions.length + ' answered';
+}
+
+function renderAll() {
+  const c = document.getElementById('main-container');
+  let html = ''; let lastSec = '';
+  questions.forEach(q => {
+    if (q.section !== lastSec) {
+      html += `<div class="section-label">${q.section}</div>`;
+      lastSec = q.section;
+    }
+    const s = state[q.id];
+    const cls = s.answered ? (s.correct ? 'answered-correct' : 'answered-wrong') : '';
+    html += `<div class="q-card ${cls}" id="card-${q.id}">`;
+    html += `<div class="q-meta"><span class="badge ${q.badge}">${q.badgeLabel}</span><span class="q-num">Question ${q.id} of ${questions.length}</span></div>`;
+    if (q.scenario) html += `<div class="scenario-box">${q.scenario}</div>`;
+    html += `<div class="q-text">${q.text}</div>`;
+    if (q.type === 'mcq')   html += renderMCQ(q, s);
+    if (q.type === 'fill')  html += renderFill(q, s);
+    if (q.type === 'match') html += renderMatch(q);
+    if (q.type === 'table') html += renderTable(q, s);
+    if (s.answered) {
+      const fb = s.correct ? 'correct' : 'wrong';
+      const icon = s.correct ? '✓ ' : '✗ ';
+      html += `<div class="feedback ${fb}">${icon}${s.explanation || q.explanation}</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<button class="reset-btn" onclick="resetAll()">↺ Reset all exercises</button>`;
+  c.innerHTML = html;
+  updateProgress();
+}
+
+function renderMCQ(q, s) {
+  let h = '<div class="options">';
+  q.options.forEach((opt, i) => {
+    let cls = '';
+    if (s.answered) { cls = (i === q.correct) ? 'correct' : (s.chosen === i ? 'wrong' : ''); }
+    h += `<button class="opt-btn ${cls}" ${s.answered?'disabled':''} onclick="answerMCQ(${q.id},${i})">${opt}</button>`;
+  });
+  return h + '</div>';
+}
+
+function renderFill(q, s) {
+  if (s.answered) return `<div style="font-size:14px;color:#555;">Your answer: <em>${s.given}</em></div>`;
+  return `<div class="fill-row"><input class="fill-input" id="fi-${q.id}" placeholder="${q.placeholder}" onkeydown="if(event.key==='Enter')answerFill(${q.id})"/><button class="submit-btn" onclick="answerFill(${q.id})">Check →</button></div>`;
+}
+
+function renderMatch(q) {
+  const ms = matchState[q.id];
+  let h = '<div class="match-wrap"><div><div class="match-col-title">Scenario</div>';
+  q.pairs.forEach((p, i) => {
+    const m = ms.matched[i];
+    let cls = m === undefined ? (ms.selLeft === i ? 'selected' : '') : (m ? 'matched-correct' : 'matched-wrong');
+    h += `<div class="match-item ${cls}" onclick="clickLeft(${q.id},${i})">${p.left}</div>`;
+  });
+  h += '</div><div><div class="match-col-title">Determinant</div>';
+  ms.order.forEach(ri => {
+    const alreadyMatched = Object.entries(ms.matched).some(([li, ok]) => ok && q.pairs[+li].right === q.pairs[ri].right);
+    const cls = alreadyMatched ? 'matched-correct' : (ms.selLeft !== null && ms.matched[ms.selLeft] === undefined ? '' : 'disabled');
+    h += `<div class="match-item ${cls}" onclick="clickRight(${q.id},${ri})">${q.pairs[ri].right}</div>`;
+  });
+  return h + '</div></div>';
+}
+
+function renderTable(q, s) {
+  let h = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Situation</th><th>Effect on Demand</th><th>Curve Shift</th></tr></thead><tbody>';
+  q.rows.forEach((row, i) => {
+    h += `<tr><td>${row.situation}</td>`;
+    if (s.answered) {
+      const dv = s.tv?.[i]?.d; const sv = s.tv?.[i]?.s;
+      h += `<td class="${dv===row.d?'cor':'wrg'}">${dv} ${dv===row.d?'✓':'✗ ('+row.d+')'}</td>`;
+      h += `<td class="${sv===row.s?'cor':'wrg'}">${sv} ${sv===row.s?'✓':'✗ ('+row.s+')'}</td>`;
+    } else {
+      h += `<td><select id="td-d-${q.id}-${i}"><option value="">—</option><option>increases</option><option>decreases</option><option>uncertain</option></select></td>`;
+      h += `<td><select id="td-s-${q.id}-${i}"><option value="">—</option><option>right</option><option>left</option><option>uncertain</option></select></td>`;
+    }
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  if (!s.answered) h += `<button class="submit-btn" onclick="answerTable(${q.id})">Check answers →</button>`;
+  return h;
+}
+
+function answerMCQ(qid, idx) {
+  const q = questions.find(x => x.id === qid);
+  state[qid] = { answered:true, correct: idx===q.correct, chosen: idx, explanation: q.explanation };
+  renderAll();
+}
+
+function answerFill(qid) {
+  const q = questions.find(x => x.id === qid);
+  const val = (document.getElementById('fi-'+qid)?.value || '').trim().toLowerCase();
+  const ok = q.accepted.some(a => val === a.toLowerCase());
+  state[qid] = { answered:true, correct:ok, given:val, explanation: q.explanation };
+  renderAll();
+}
+
+function clickLeft(qid, idx) {
+  const ms = matchState[qid];
+  if (state[qid].answered || ms.matched[idx] !== undefined) return;
+  ms.selLeft = (ms.selLeft === idx) ? null : idx;
+  renderAll();
+}
+
+function clickRight(qid, ridx) {
+  const ms = matchState[qid];
+  if (state[qid].answered || ms.selLeft === null || ms.selLeft === undefined) return;
+  const q = questions.find(x => x.id === qid);
+  const li = ms.selLeft;
+  if (ms.matched[li] !== undefined) return;
+  const correct = q.pairs[li].right === q.pairs[ridx].right;
+  ms.matched[li] = correct;
+  ms.selLeft = null;
+  if (Object.keys(ms.matched).length === q.pairs.length) {
+    const allOk = Object.values(ms.matched).every(Boolean);
+    state[qid] = { answered:true, correct:allOk, explanation: allOk ? "All four matched correctly — well done!" : "Some matches were incorrect. Review: RBI cuts = credit availability; health study = tastes; PM-KISAN = income; pre-monsoon buying = expectations." };
+    renderAll();
+  } else {
+    renderAll();
+  }
+}
+
+function answerTable(qid) {
+  const q = questions.find(x => x.id === qid);
+  const tv = q.rows.map((_,i) => ({
+    d: document.getElementById(`td-d-${qid}-${i}`)?.value || '',
+    s: document.getElementById(`td-s-${qid}-${i}`)?.value || ''
+  }));
+  const allOk = q.rows.every((row,i) => tv[i].d === row.d && tv[i].s === row.s);
+  state[qid] = { answered:true, correct:allOk, tv, explanation: q.explanation };
+  renderAll();
+}
+
+function resetAll() { init(); }
+
+init();
+</script>
+</body>
+</html>
